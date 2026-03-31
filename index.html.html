@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanshGlobal Automation Services & Engineering Pvt Ltd</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F5F5DC;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            background: #111;
+            color: #fff;
+        }
+        body.dark nav,
+        body.dark footer,
+        body.dark form {
+            background: #222;
+            color: #fff;
+        }
+        body.dark .service-item,
+        body.dark .gallery img {
+            background: #222;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+        }
+        body.dark header::after {
+            background: rgba(0,0,0,0.4);
+        }
+
+        /* HEADER */
+        header {
+            background: url('banner.webp') center/cover no-repeat;
+            padding: 130px 20px;
+            position: relative;
+            border-bottom: 6px solid #E35336;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.25);
+            z-index: 1;
+        }
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 5;
+            padding: 0 40px;
+        }
+        .header-logo {
+            width: 120px;
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.25);
+        }
+        .header-title {
+            text-align: center;
+            flex: 1;
+        }
+        .header-title h1 {
+            font-size: 36px;
+            font-weight: 900;
+            color: #E35336;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .header-title p {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .dark-toggle {
+            cursor: pointer;
+            font-size: 28px;
+            margin-left: 15px;
+            user-select: none;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            background: #fff;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #000;
+            margin: 0 24px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        nav a:hover { color: #E35336; }
+
+        /* GENERAL */
+        section { padding: 70px 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #E35336;
+            border-left: 6px solid #E35336;
+            padding-left: 12px;
+            margin-bottom: 25px;
+        }
+        p { font-size: 18px; line-height: 1.7; }
+
+        /* SERVICES */
+        .service-box { display: flex; flex-wrap: wrap; gap: 25px; }
+        .service-item {
+            flex: 1 1 calc(50% - 20px);
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #E35336;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .service-item:hover { transform: translateY(-8px); }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        form {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #E35336;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #E35336;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .contact-info {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        /* WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 999;
+        }
+        .whatsapp-float img {
+            width: 42px;
+        }
+
+        footer {
+            background: #E35336;
+            text-align: center;
+            padding: 25px;
+            font-size: 16px;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-flex">
+        <img src="PanshGlobalLogo.jpeg" class="header-logo">
+        <div class="header-title">
+            <h1>PANSHGLOBAL AUTOMATION SERVICES & ENGINEERING PVT LTD</h1>
+            <p>Railway • Automation • Engineering • Air Brake Systems</p>
+        </div>
+        <div class="dark-toggle" onclick="toggleDarkMode()">🌙</div>
+    </div>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+    <h2>About Us</h2>
+    <p>
+        We are a professional engineering company specializing in Railway Air Brake Systems and Automation Services.
+        Incorporated on <b>20 November 2024</b> under MCA with CIN <b>U52212TS2024PTC191147</b>.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="container">
+    <h2>Our Services</h2>
+    <div class="service-box">
+        <div class="service-item"><h3>🚆 Railway Air Brake Installation</h3><p>Installation, calibration and setup for trains.</p></div>
+        <div class="service-item"><h3>🛠 Air Brake Maintenance</h3><p>Testing & fault diagnosis.</p></div>
+        <div class="service-item"><h3>🏢 Railway Station Support</h3><p>Operations & support services.</p></div>
+        <div class="service-item"><h3>⚙ Automation & Engineering</h3><p>Industrial automation projects.</p></div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="container">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="machine1.jpeg">
+        <img src="machine2.jpeg">
+        <img src="machine3.jpeg">
+        <img src="machine4.jpeg">
+        <img src="machine5.jpeg">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container">
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <p><b>📍 Address:</b> BN Reddy Nagar, Cherlapalli, Hyderabad</p>
+            <p><b>📞 Phone:</b> 9963996205</p>
+            <p><b>📧 Email:</b> Pathanbabavalli07@gmail.com</p>
+            <p><b>🕒 Working Hours:</b> 9 AM – 7 PM</p>
+        </div>
+    </div>
+
+    <!-- GOOGLE MAPS EMBED (NO API KEY REQUIRED) -->
+    <h2 style="margin-top:40px;">Our Location</h2>
+    <div style="margin-top:20px;">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.510222129405!2d78.61708057455312!3d17.39204460381859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb98fa59e5262b%3A0x6f0bb8d2c5ca6b91!2sBN%20Reddy%20Nagar%2C%20Cherlapally%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1714385100000!5m2!1sen!2sin" 
+            width="100%" 
+            height="350" 
+            style="border:0; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.2);" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/919963996205" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 PANSHGLOBAL AUTOMATION SERVICES & ENGINEERING PVT LTD • All Rights Reserved
+</footer>
+
+<script>
+function toggleDarkMode() {
+    const body = document.body;
+    const icon = document.querySelector(".dark-toggle");
+
+    body.classList.toggle("dark");
+
+    if (body.classList.contains("dark")) {
+        icon.textContent = "☀️";
+    } else {
+        icon.textContent = "🌙";
+    }
+}
+</script>
+
+</body>
+</html>
